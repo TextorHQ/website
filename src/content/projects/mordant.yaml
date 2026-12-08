@@ -1,3 +1,4 @@
 name: Mordant
 summary: Textor’s first project, a memory system for agents.
-status: planned
+status: active
+repo: TextorHQ/mordant
