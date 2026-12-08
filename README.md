@@ -15,6 +15,10 @@ npm run preview
 
 `SITE` sets the deploy origin. It defaults to `https://textorhq.com`.
 
+## Deploy
+
+`.github/workflows/build.yml` builds every push and pull request, and publishes `main` to GitHub Pages at [textorhq.com](https://textorhq.com). Pages, the repo and the DNS records are managed in [TextorHQ/infra](https://github.com/TextorHQ/infra).
+
 ## Where things are
 
 | Path | What it holds |
