@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.hallmark/screens/
+.gridlines/
+.hallmark/shots/
