@@ -3,6 +3,8 @@
  * axes: light/grotesk-sans/warm · posture: light paper, one walnut accent, dark by system setting · contrast: pass · fold: pass · job: join (follow the work, or write to run it) · copy: Owen's own model, open by default, three ways to run it · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, a type-led page risks reading like any lab; the table names Textor's own three ways to run and the closed-by-exception list says what a rival would not */
 /* Hallmark · dismissed 58 · the research window holds a three-item numbered list and the next section's two lines, counted across the seam */
+/* Hallmark · blog pages: shape Long Document (index, post, project list); their page head is a title block, not a hero, so 44c and 79 do not apply */
+/* Hallmark · dismissed 58 · blog posts are running prose read top to bottom, set at 68ch; the screen budget is for the landing page */
 /* Hallmark · waive 42 · nav: the lockup and three section links · a single page with three sections worth jumping to and no product to sign up for */
 
 @import url("./tokens.css");
@@ -31,6 +33,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .nav ul { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .nav a:not(.nav-home) { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); white-space: nowrap; padding-block: var(--space-xs); }
 .nav a:not(.nav-home):hover { color: var(--color-ink); text-decoration: underline; }
+.nav a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
 
 /* ---------- buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
@@ -110,6 +113,37 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .foot a { color: var(--color-ink-2); padding-block: var(--space-xs); }
 .foot a:hover { color: var(--color-ink); }
 
+/* ---------- blog ---------- */
+.page-head { display: grid; gap: var(--space-md); padding-block: var(--space-3xl) var(--space-2xl); }
+.page-head h1 { font-size: var(--text-display-s); max-width: 22ch; }
+.page-head .lead { color: var(--color-ink-2); }
+.page-head a, .prose a, .note a { color: var(--color-accent); }
+.byline { color: var(--color-ink-2); }
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; font-size: var(--text-sm); }
+.meta dt { color: var(--color-ink-2); }
+.meta dd { margin: 0; }
+.post-foot { display: grid; justify-items: start; gap: var(--space-md); color: var(--color-ink-2); }
+.post-foot a:not(.button) { color: var(--color-accent); }
+
+.posts { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--color-muted); }
+.posts li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.posts a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-xl); padding-block: var(--space-xl); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.posts h2 { grid-column: 1; grid-row: 1; font-size: var(--text-title); line-height: 1.2; max-width: 40ch; }
+.posts p { grid-column: 1; grid-row: 2; color: var(--color-ink-2); max-width: 65ch; }
+.posts .posts-meta { grid-column: 2; grid-row: 1 / span 2; display: grid; justify-items: end; align-content: start; gap: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-sm); white-space: nowrap; }
+.posts a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.blog { padding-bottom: var(--section-gap-s); }
+
+.post { padding-bottom: var(--section-gap-s); }
+.post .page-head { padding-bottom: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); margin-bottom: var(--space-xl); }
+.prose { max-width: 68ch; font-size: var(--text-lg); line-height: 1.6; }
+.prose > * + * { margin-top: var(--space-md); }
+.prose h2 { font-size: var(--text-2xl); margin-top: var(--space-2xl); max-width: 30ch; }
+.prose h2 + * { margin-top: var(--space-md); }
+.prose ul { padding-left: var(--space-lg); }
+.prose li + li { margin-top: var(--space-xs); }
+.post-foot { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+
 /* ---------- narrow screens ---------- */
 @media (max-width: 60rem) {
   .questions { grid-template-columns: minmax(0, 1fr); }
@@ -117,7 +151,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
   .mark img { max-width: 280px; }
 }
 @media (max-width: 48rem) {
-  .nav nav { display: none; }
+  .nav .nav-section { display: none; }
   .js .picker:not([hidden]) { display: flex; }
   .js .ways thead td { width: 38%; }
   .js .table-wrap[data-show="self"] [data-way]:not([data-way="self"]),
@@ -128,8 +162,11 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
   .actions { width: 100%; }
   .actions .button { flex: 1 1 100%; }
   .foot p { margin-left: 0; }
+  .posts a { grid-template-columns: minmax(0, 1fr); }
+  .posts .posts-meta { grid-column: 1; grid-row: 3; display: flex; gap: var(--space-md); justify-items: start; }
+  .prose { font-size: var(--text-md); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .button, .picker button { transition: none; }
+  .button, .picker button, .posts a { transition: none; }
   .button:active, .picker button:active { transform: none; }
 }

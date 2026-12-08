@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import { posts } from "../../blog";
+import { values } from "../../site";
+
+const list = await posts();
+---
+
+<Base title="Blog: Textor" description="Notes from Textor on building in the open: what we decided, what we tried and what we found.">
+  <main id="main" class="blog container">
+    <header class="page-head">
+      <h1>Blog</h1>
+      <p class="lead">What we decided, what we tried and what we found. Each post follows <a href={values}>our values</a>.</p>
+    </header>
+    <PostList list={list} />
+    <p class="note"><a href="/blog/rss.xml">Follow the blog by RSS</a></p>
+  </main>
+</Base>

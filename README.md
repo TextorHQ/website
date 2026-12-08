@@ -19,11 +19,19 @@ npm run preview
 
 `.github/workflows/build.yml` builds every push and pull request, and publishes `main` to GitHub Pages at [textorhq.com](https://textorhq.com). Pages, the repo and the DNS records are managed in [TextorHQ/infra](https://github.com/TextorHQ/infra).
 
+## Blog
+
+To post, add `src/content/blog/YYYY-MM-DD-slug.md` and open a pull request. [docs/blog.md](docs/blog.md) has the front matter, the kinds and an example. Posts are also at `/blog/rss.xml`.
+
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
-| `src/pages/index.astro` | The page and its copy. The three-ways table is the `ways` list at the top |
+| `src/pages/index.astro` | The home page and its copy. The three-ways table is the `ways` list at the top |
+| `src/content/blog/` | Blog posts, one Markdown file each. [docs/blog.md](docs/blog.md) has the fields |
+| `src/content/projects/` | Projects that post to the blog |
+| `src/content.config.ts` | The blog's front matter schema. The build fails on any bad field |
+| `src/layouts/Base.astro` | The head, nav and footer every page shares |
 | `src/styles/site.css` | The page styles, with the Hallmark design stamp at the top |
 | `src/styles/tokens.css` | Colours, faces, spacing and type sizes |
 | `src/styles/base.css` | Base rules shared by every page |

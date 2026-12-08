@@ -1,0 +1,35 @@
+---
+import { getEntry } from "astro:content";
+import { formatDate, kinds, type Post } from "../blog";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const project = post.data.project ? await getEntry(post.data.project) : undefined;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<dl class="meta">
+  <div>
+    <dt>Kind</dt>
+    <dd>{kinds[post.data.kind]}</dd>
+  </div>
+  {project && (
+    <div>
+      <dt>Project</dt>
+      <dd><a href={`/blog/projects/${project.id}/`}>{project.data.name}</a></dd>
+    </div>
+  )}
+  <div>
+    <dt>Published</dt>
+    <dd><time datetime={iso(post.data.date)}>{formatDate(post.data.date)}</time></dd>
+  </div>
+  {post.data.updated && (
+    <div>
+      <dt>Updated</dt>
+      <dd><time datetime={iso(post.data.updated)}>{formatDate(post.data.updated)}</time></dd>
+    </div>
+  )}
+</dl>
