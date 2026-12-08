@@ -1,0 +1,33 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import PostList from "../../../components/PostList.astro";
+import { posts } from "../../../blog";
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return (await getCollection("projects")).map((project) => ({
+    params: { id: project.id },
+    props: { project, list: all.filter((p) => p.data.project?.id === project.id) },
+  }));
+}
+
+const { project, list } = Astro.props as {
+  project: CollectionEntry<"projects">;
+  list: Awaited<ReturnType<typeof posts>>;
+};
+const status = { planned: "Planned", active: "Active", paused: "Paused", archived: "Archived" }[project.data.status];
+---
+
+<Base title={`${project.data.name}: Textor blog`} description={project.data.summary}>
+  <main id="main" class="blog container">
+    <header class="page-head">
+      <h1>{project.data.name}</h1>
+      <p class="lead">
+        {project.data.summary} {status}{project.data.repo && <>, code at <a href={`https://github.com/${project.data.repo}`}>{project.data.repo}</a></>}.
+      </p>
+    </header>
+    {list.length > 0 ? <PostList list={list} /> : <p class="note">No posts yet. Updates appear here as the work moves.</p>}
+    <p class="note"><a href="/blog/">All posts</a></p>
+  </main>
+</Base>

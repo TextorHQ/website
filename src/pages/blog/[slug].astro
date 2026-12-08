@@ -1,0 +1,40 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PostMeta from "../../components/PostMeta.astro";
+import { posts, type Post } from "../../blog";
+
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const { source, tags } = post.data;
+const sourceUrl = source
+  ? `https://github.com/${source.repo}${source.pull ? `/pull/${source.pull}` : source.commit ? `/commit/${source.commit}` : ""}`
+  : undefined;
+const sourceLabel = source
+  ? `${source.repo}${source.pull ? ` pull request ${source.pull}` : source.commit ? ` commit ${source.commit.slice(0, 7)}` : ""}`
+  : undefined;
+---
+
+<Base title={`${post.data.title}: Textor`} description={post.data.description} type="article">
+  <main id="main" class="container">
+    <article class="post">
+      <header class="page-head">
+        <h1>{post.data.title}</h1>
+        <p class="byline">By {post.data.author}</p>
+        <PostMeta post={post} />
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+      <footer class="post-foot">
+        {sourceUrl && <p>The work behind this post: <a href={sourceUrl}>{sourceLabel}</a></p>}
+        {tags.length > 0 && <p class="tags">Tagged {tags.join(", ")}</p>}
+        <a class="button button-quiet" href="/blog/">All posts</a>
+      </footer>
+    </article>
+  </main>
+</Base>

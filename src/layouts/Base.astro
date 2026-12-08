@@ -1,0 +1,82 @@
+---
+import "@fontsource-variable/inter/opsz.css";
+import "../styles/site.css";
+import { description as siteDescription, email, github } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: "website" | "article";
+}
+
+const {
+  title = "Textor: memory for agents, built in the open",
+  description = siteDescription,
+  type = "website",
+} = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+const links = [
+  { href: "/#run", label: "Run it" },
+  { href: "/#open", label: "What is open" },
+  { href: "/#research", label: "Research" },
+  { href: "/blog/", label: "Blog" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F3ECE1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Textor blog" href="/blog/rss.xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+
+    <header class="nav container">
+      <a class="nav-home" href="/" aria-label="Textor, home">
+        <picture>
+          <source srcset="/brand/textor-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/brand/textor-lockup.svg" alt="" width="131" height="48" />
+        </picture>
+      </a>
+      <nav aria-label="Site">
+        <ul>
+          {links.map((l) => (
+            <li class={l.href.startsWith("/#") ? "nav-section" : undefined}>
+              <a href={l.href} aria-current={path.startsWith(l.href) && l.href !== "/" ? "page" : undefined}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="foot container">
+      <picture>
+        <source srcset="/brand/textor-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+        <img src="/brand/textor-lockup.svg" alt="Textor" width="109" height="40" />
+      </picture>
+      <ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={github}>GitHub</a></li>
+      </ul>
+      <p>&copy; {new Date().getFullYear()} Textor</p>
+    </footer>
+  </body>
+</html>
