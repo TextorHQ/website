@@ -1,0 +1,244 @@
+---
+import "@fontsource-variable/inter/opsz.css";
+import "../styles/site.css";
+
+const title = "Textor: memory for agents, built in the open";
+const description =
+  "Textor researches memory for AI agents. We publish the work, and you can run it yourself, inside your company, or on our servers.";
+const email = "hello@textorhq.com";
+const github = "https://github.com/TextorHQ";
+
+// The three ways to run anything Textor makes. Columns of the table, in reading order.
+const ways = [
+  {
+    id: "self",
+    name: "On your machines",
+    short: "Self-host",
+    rows: {
+      runs: "Your laptop or servers",
+      who: "You",
+      data: "Never leaves you",
+      cost: "Free, open source",
+    },
+  },
+  {
+    id: "company",
+    name: "Inside your company",
+    short: "In-house",
+    rows: {
+      runs: "Your cloud or data centre",
+      who: "Your team, with our help",
+      data: "Stays in your network",
+      cost: "A yearly enterprise licence",
+    },
+  },
+  {
+    id: "hosted",
+    name: "Hosted by Textor",
+    short: "Hosted",
+    rows: {
+      runs: "Our servers",
+      who: "Us",
+      data: "Yours to export",
+      cost: "A monthly subscription",
+    },
+  },
+] as const;
+
+const rows = [
+  { key: "runs", label: "Where it runs" },
+  { key: "who", label: "Who runs it" },
+  { key: "data", label: "Your data" },
+  { key: "cost", label: "What you pay" },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F3ECE1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+
+    <header class="nav container">
+      <a class="nav-home" href="/" aria-label="Textor, home">
+        <picture>
+          <source srcset="/brand/textor-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/brand/textor-lockup.svg" alt="" width="131" height="48" />
+        </picture>
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#run">Run it</a></li>
+          <li><a href="#open">What is open</a></li>
+          <li><a href="#research">Research</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero container" aria-labelledby="hero-head">
+        <h1 id="hero-head">Memory for agents, built in the open.</h1>
+        <div class="hero-foot">
+          <p class="lead">Open research you can run yourself, inside your company, or on ours.</p>
+          <div class="actions">
+            <a class="button" href="#run">Ways to run it</a>
+            <a class="button button-quiet" href={`mailto:${email}`}>Write to us</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="run" class="run container" aria-labelledby="run-head">
+        <div class="head">
+          <h2 id="run-head">One codebase, three places to run it</h2>
+          <p>Same software. The paid columns fund the open one.</p>
+        </div>
+
+        <div class="picker" role="group" aria-label="Show one way to run it" hidden>
+          {ways.map((w, i) => (
+            <button type="button" data-way={w.id} aria-pressed={i === 0 ? "true" : "false"}>{w.short}</button>
+          ))}
+        </div>
+
+        <div class="table-wrap" data-show="self">
+          <table class="ways">
+            <caption class="visually-hidden">Three ways to run Textor software, compared</caption>
+            <thead>
+              <tr>
+                <td></td>
+                {ways.map((w) => (
+                  <th scope="col" data-way={w.id}>{w.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.label}</th>
+                  {ways.map((w) => (
+                    <td data-way={w.id}>{w.rows[r.key]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <section id="open" class="open" aria-labelledby="open-head">
+        <div class="container">
+          <div class="head">
+            <h2 id="open-head">Open by default, closed by exception</h2>
+            <p>Some parts stay closed. When they do, we say which parts and why.</p>
+          </div>
+          <div class="ledger">
+            <div>
+              <h3>What we publish</h3>
+              <ul>
+                <li>The code, open source</li>
+                <li>Our tests, so you can rerun them</li>
+                <li>Results, failures included</li>
+                <li>What we build next</li>
+              </ul>
+            </div>
+            <div>
+              <h3>What can stay closed</h3>
+              <ul>
+                <li>Parts we can’t share yet</li>
+                <li>Our hosting tooling</li>
+                <li>What customers ask us to keep private</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="research" class="research container" aria-labelledby="research-head">
+        <div class="head">
+          <h2 id="research-head">The questions we are working on</h2>
+          <p>A model can reason, but it forgets.</p>
+        </div>
+        <ol class="questions">
+          <li>
+            <h3>What is worth keeping?</h3>
+            <p>What an agent should store from a long session.</p>
+          </li>
+          <li>
+            <h3>When should it forget?</h3>
+            <p>Old facts go stale, so memory has to let go.</p>
+          </li>
+          <li>
+            <h3>How does it find the right note?</h3>
+            <p>Search that stays fast as the store grows huge.</p>
+          </li>
+        </ol>
+        <p class="note">Our first project, a memory system for agents, lands here when it runs.</p>
+      </section>
+
+      <section class="name container" aria-labelledby="name-head">
+        <figure class="mark">
+          <picture>
+            <source srcset="/brand/textor-mark-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img src="/brand/textor-mark.svg" alt="The Textor mark: three threads across and three down in a plain weave, two of them hatched to form a T" width="420" height="420" />
+          </picture>
+        </figure>
+        <div class="name-text">
+          <h2 id="name-head">Textor is Latin for weaver</h2>
+          <p>Our mark is plain weave: three threads across, three down.</p>
+          <p>Memory works the same way. Loose threads of context, woven until they hold.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact container" aria-labelledby="contact-head">
+        <h2 id="contact-head">Run it inside your company, or let us host it.</h2>
+        <div class="actions">
+          <a class="button" href={`mailto:${email}`}>Email {email}</a>
+          <a class="button button-quiet" href={github}>Follow Textor on GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot container">
+      <picture>
+        <source srcset="/brand/textor-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+        <img src="/brand/textor-lockup.svg" alt="Textor" width="109" height="40" />
+      </picture>
+      <ul>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={github}>GitHub</a></li>
+      </ul>
+      <p>&copy; {new Date().getFullYear()} Textor</p>
+    </footer>
+
+    <script>
+      // On narrow screens the table shows one column at a time; these buttons pick which.
+      const wrap = document.querySelector<HTMLElement>(".table-wrap");
+      const picker = document.querySelector<HTMLElement>(".picker");
+      if (wrap && picker) {
+        picker.hidden = false;
+        const buttons = [...picker.querySelectorAll<HTMLButtonElement>("button")];
+        for (const b of buttons) {
+          b.addEventListener("click", () => {
+            wrap.dataset.show = b.dataset.way;
+            for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
