@@ -51,3 +51,7 @@ node <skills>/gridlines/audit.mjs http://localhost:4321/ .gridlines 390
 ## Copy
 
 Plain and exact, per the brand voice. Never put an invented number, quote or customer name on the page.
+
+## Dependencies
+
+Every version is pinned: exact versions in `package.json` (`.npmrc` sets `save-exact`), and actions by commit SHA with the tag in a comment. Dependabot checks each Monday. Minor and patch updates merge on their own once the build passes, then the site redeploys. Major updates stay open for review.
