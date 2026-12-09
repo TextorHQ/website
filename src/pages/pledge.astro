@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { email, values } from "../site";
+
+// Each promise names the value it comes from, so a reader can check the reasoning.
+const promises = [
+  {
+    id: "open-source",
+    title: "Open source, for good",
+    body: "Every Textor project is open source, all of it. We take outside work under the Developer Certificate of Origin, never a contributor license agreement, so no one can close code that others gave.",
+    value: { n: 1, name: "Build in the open", anchor: "1-build-in-the-open" },
+  },
+  {
+    id: "no-feature-gates",
+    title: "You pay for the running, never for a feature",
+    body: "The code you run yourself is the code we run for you. When you pay us, you pay for hosting, support and setup. No feature waits behind a price.",
+    value: { n: 2, name: "Run it anywhere", anchor: "2-run-it-anywhere" },
+  },
+  {
+    id: "public-prices",
+    title: "Public prices",
+    body: "When we charge for something, its price is on this site, the large contracts too. You never have to talk to sales to learn what a thing costs.",
+    value: { n: 7, name: "Say it plainly", anchor: "7-say-it-plainly" },
+  },
+  {
+    id: "no-training",
+    title: "Your memories never train a model",
+    body: "We never train a model on the memories we hold for you, and we never give anyone else the right to. That holds on free plans too.",
+    value: { n: 3, name: "Memory belongs to the people it describes", anchor: "3-memory-belongs-to-the-people-it-describes" },
+  },
+  {
+    id: "open-books",
+    title: "Open books",
+    body: "Once Textor earns money, we publish what it earns, so you can see how the open work is paid for.",
+    value: { n: 4, name: "Show the evidence", anchor: "4-show-the-evidence" },
+  },
+];
+---
+
+<Base title="The Textor pledge" description="Five promises every Textor project keeps: open source for good, no paid features, public prices, no training on your memories, and open books.">
+  <main id="main" class="container page-plain">
+    <header class="page-head">
+      <p class="kicker">Pledge</p>
+      <h1>The Textor pledge</h1>
+      <p class="lead">Five promises every project keeps. We put them in writing so you can hold us to them.</p>
+    </header>
+    <ol class="pledge">
+      {promises.map((p, i) => (
+        <li id={p.id}>
+          <span class="pledge-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h2>{p.title}</h2>
+            <p>{p.body}</p>
+            <p class="pledge-value">From value {p.value.n}: <a href={`${values}#${p.value.anchor}`}>{p.value.name}</a></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="pledge-foot">If we break one of these, tell us at <a href={`mailto:${email}`}>{email}</a>. A change to this page shows in <a href="https://github.com/TextorHQ/website/commits/main/src/pages/pledge.astro">its history on GitHub</a>.</p>
+  </main>
+</Base>

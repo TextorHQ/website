@@ -49,6 +49,7 @@
 .rules > li { display: grid; align-content: start; gap: var(--space-3); padding-top: var(--space-5); border-top: var(--stroke-strong) solid var(--ink); }
 .rules h3 { font-size: var(--text-title); }
 .rules p { color: var(--muted); }
+.rules p a { color: var(--ink); }
 .ways { margin-top: var(--space-3); }
 .ways div { padding-block: var(--space-3); border-top: var(--stroke-hair) solid var(--line); }
 .ways dt { font-weight: 600; }
@@ -107,6 +108,15 @@
 .post-foot { display: grid; justify-items: start; gap: var(--space-4); margin-top: var(--space-8); padding-top: var(--space-6); border-top: var(--stroke-hair) solid var(--line); color: var(--muted); }
 .post-foot a:not(.button) { color: var(--ink); }
 
+.pledge { margin-top: var(--space-8); border-top: var(--stroke-strong) solid var(--ink); }
+.pledge > li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-7); border-bottom: var(--stroke-hair) solid var(--line); scroll-margin-top: var(--space-7); }
+.pledge-n { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--muted); padding-top: var(--space-2); }
+.pledge h2 { font-size: var(--text-title); line-height: 1.2; max-width: 30ch; }
+.pledge p { margin-top: var(--space-3); font-size: var(--text-lg); max-width: 60ch; }
+.pledge .pledge-value { font-size: var(--text-sm); color: var(--muted); }
+.pledge-value a, .pledge-foot a { display: inline-block; padding-block: 4px; color: var(--ink); }
+.pledge-foot { margin-top: var(--space-7); color: var(--muted); max-width: 60ch; }
+
 .lost { display: grid; gap: var(--space-5); padding-block: var(--space-10); }
 .lost h1 { font-size: clamp(2.5rem, 3.5vw + 1.25rem, 4.5rem); max-width: 16ch; }
 
@@ -124,6 +134,7 @@
   .posts .posts-meta { grid-column: 1; grid-row: 3; display: flex; gap: var(--space-3); }
   .project { min-height: 0; }
   .project-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pledge > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 }
 @media (max-width: 40rem) {
   .rail-section.hero { padding-top: var(--space-8); }
