@@ -1,0 +1,17 @@
+# The architecture/ model parses against the shared Textor landscape, and
+# architecture/README.md matches it.
+name: architecture
+
+on:
+  pull_request:
+    paths: ["architecture/**", ".github/workflows/architecture.yml"]
+  push:
+    branches: [main]
+    paths: ["architecture/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: TextorHQ/architecture/.github/workflows/check.yml@c8f89f484923c85c9d67c4ab1cc34330b0bf7f4f # main

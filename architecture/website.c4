@@ -1,0 +1,58 @@
+// The website's own parts. The landscape (TextorHQ/architecture) holds the
+// website itself and its links to Loom and the projects.
+import { textor, github-pages } from 'textor'
+
+model {
+  pages = component 'Pages' {
+    #open
+    technology 'Astro'
+    description 'Home, projects, blog and the 404 page in src/pages/'
+  }
+  projects = store 'Project entries' {
+    #open
+    description 'One YAML file per Textor project in src/content/projects/'
+  }
+  posts = store 'Blog posts' {
+    #open
+    description 'Markdown posts with strict front matter in src/content/blog/'
+  }
+  feed = component 'RSS feed' {
+    #open
+    technology '@astrojs/rss'
+    description 'blog/rss.xml'
+  }
+  styles = component 'Site styles' {
+    #open
+    technology 'CSS'
+    description 'src/styles/site.css, built on Loom'
+  }
+  explorer-build = component 'Explorer build' {
+    #open
+    technology 'GitHub Actions, likec4'
+    description 'Pulls every repo model, validates it, and builds /architecture/ and model.json'
+  }
+  build = component 'Site build' {
+    #open
+    technology 'GitHub Actions'
+    description 'Builds on every push, nightly, and on pull requests; deploys main'
+  }
+
+  pages -[uses]-> projects 'lists'
+  pages -[uses]-> posts 'renders'
+  feed -[uses]-> posts 'lists'
+  pages -[uses]-> styles 'styled by'
+  styles -[uses]-> textor.loom 'tokens, CSS, fonts'
+  explorer-build -[uses]-> textor.architecture 'workspace from'
+  build -[builds]-> pages
+  build -[builds]-> explorer-build
+  build -[publishes]-> github-pages 'textorhq.com'
+}
+
+views {
+  view website {
+    title 'Inside the website'
+    description 'How content, styles and the architecture explorer become textorhq.com'
+    include *, textor.loom, textor.architecture
+    exclude textor
+  }
+}
