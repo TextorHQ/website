@@ -47,6 +47,11 @@ Before a design change ships:
 npm run check:contrast   # every text and edge colour pair against WCAG 2.2 AA
 ```
 
+Alignment lines, checked with the gridlines skill from [odonckers/dev](https://github.com/odonckers/dev/tree/main/.claude/skills/gridlines) at 1440 and 390 px (captures go in `.gridlines/`, which git ignores):
+
+- Home sections are a two-row grid (`src/components/Section.astro`). Row 1 holds the section number and its label on one baseline; row 2 starts the stitch level with the heading.
+- The rail is its own column. Everything else in a section starts on the body's text line.
+
 Then run axe (WCAG 2.2 AA rules) on each page in light and dark, at 1440 and 390 px wide, and check that every link or button outside running text is at least 24 px tall. Nothing a reader needs is set below 15 px.
 
 ## Copy
