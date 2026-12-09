@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Stitch from "../components/Stitch.astro";
 import { email, github } from "../site";
 
 // The three ways to run anything Textor makes. Columns of the table, in reading order.
@@ -50,7 +51,10 @@ const rows = [
 <Base>
   <main id="main">
     <section class="hero container" aria-labelledby="hero-head">
-      <h1 id="hero-head">Memory for agents, built in the open.</h1>
+      <div>
+        <h1 id="hero-head">Memory for agents, built in the open.</h1>
+        <Stitch text="built in the open" class="stitch hero-stitch" />
+      </div>
       <div class="hero-foot">
         <p class="lead">Open research you can run yourself, inside your company, or on ours.</p>
         <div class="actions">
@@ -151,14 +155,15 @@ const rows = [
     <section class="name container" aria-labelledby="name-head">
       <figure class="mark">
         <picture>
-          <source srcset="/brand/textor-mark-dark.svg" media="(prefers-color-scheme: dark)" />
-          <img src="/brand/textor-mark.svg" alt="The Textor mark: three threads across and three down in a plain weave, two of them hatched to form a T" width="420" height="420" />
+          <source srcset="/brand/textor-symbol-paper.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/brand/textor-symbol.svg" alt="The Textor mark: a needle passing through a strip of cloth" width="360" height="360" />
         </picture>
+        <Stitch text="agents need memory" />
       </figure>
       <div class="name-text">
         <h2 id="name-head">Textor is Latin for weaver</h2>
-        <p>Our mark is plain weave: three threads across, three down.</p>
-        <p>Memory works the same way. Loose threads of context, woven until they hold.</p>
+        <p>Our mark is a needle passing through cloth. It carries the thread from one side to the other, and the cloth holds.</p>
+        <p>Memory does that for an agent. The stitched lines on this site spell words in Morse code. The one under the needle says “agents need memory”.</p>
       </div>
     </section>
 

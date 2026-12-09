@@ -9,13 +9,13 @@
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   color-scheme: light dark;
-  /* Walnut palette, TextorHQ/brand BRAND.md. Light: Paper and Ink. Dark: Night. */
-  --color-paper: light-dark(#F3ECE1, #1E1712); --color-paper-2: light-dark(#E9DFCF, #29201A); --color-paper-3: light-dark(#D9C9B0, #3A2E24);
-  --color-ink: light-dark(#241A13, #EDE3D3); --color-ink-2: light-dark(#5E4C3D, #BCA993); --color-muted: light-dark(#8A6E52, #9C8064);
-  --color-rule: light-dark(#D9C9B0, #3A2E24);
-  --color-accent: light-dark(#5C3D26, #D9B48A); --color-accent-ink: light-dark(#F3ECE1, #1E1712); --color-focus: light-dark(#5C3D26, #D9B48A);
-  --color-hatch: light-dark(#5C3D26, #D9B48A);
-  --font-display: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif; --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  /* The needle, TextorHQ/brand brand.json. Light: Paper and Ink. Dark: Ink and Madder. */
+  --color-paper: light-dark(#F7F5F3, #1B080F); --color-paper-2: light-dark(#EFEAE7, #2A1219); --color-paper-3: light-dark(#E2D8D4, #4D0023);
+  --color-ink: light-dark(#1B080F, #F7F5F3); --color-ink-2: light-dark(#4A3A40, #D6C6CB); --color-muted: light-dark(#6B5960, #B39AA2);
+  --color-rule: light-dark(#E2D8D4, #3A1F28);
+  --color-accent: light-dark(#C4246A, #FFD3C3); --color-accent-ink: light-dark(#F7F5F3, #1B080F); --color-focus: light-dark(#C4246A, #FFD3C3);
+  --color-stitch: light-dark(#C4246A, #FFD3C3);
+  --font-display: "Fraunces", ui-serif, Georgia, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
 }
