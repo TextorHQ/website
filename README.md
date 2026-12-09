@@ -1,8 +1,8 @@
 # Textor website
 
-The public site for Textor: what we research, what we publish, and the three ways to run it.
+The public site for Textor, the lab: its projects, how it works, what it studies, and its blog.
 
-Built with [Astro](https://astro.build) and plain CSS. The look follows the Textor brand guide in [TextorHQ/brand](https://github.com/TextorHQ/brand): the Walnut palette, Inter, and the Field notebook mark.
+Built with [Astro](https://astro.build) and plain CSS. The look follows the Textor brand in [TextorHQ/brand](https://github.com/TextorHQ/brand): the needle mark, a monochrome palette with grey steps for depth, Fraunces and Hanken Grotesk, and the running stitch. The home page margin carries one stitch that spells “one thread at a time” in Morse code, one word per section.
 
 ## Run it
 
@@ -27,26 +27,27 @@ To post, add `src/content/blog/YYYY-MM-DD-slug.md` and open a pull request. [doc
 
 | Path | What it holds |
 | --- | --- |
-| `src/pages/index.astro` | The home page and its copy. The three-ways table is the `ways` list at the top |
+| `src/pages/index.astro` | The home page and its copy. Projects come from `src/content/projects/` |
+| `src/pages/projects/` | The projects list and one page per project |
+| `src/components/Section.astro` | A home page section with its margin rail and stitch word |
 | `src/content/blog/` | Blog posts, one Markdown file each. [docs/blog.md](docs/blog.md) has the fields |
 | `src/content/projects/` | Projects that post to the blog |
 | `src/content.config.ts` | The blog's front matter schema. The build fails on any bad field |
 | `src/layouts/Base.astro` | The head, nav and footer every page shares |
-| `src/styles/site.css` | The page styles, with the Hallmark design stamp at the top |
+| `src/styles/site.css` | The page styles |
 | `src/styles/tokens.css` | Colours, faces, spacing and type sizes |
 | `src/styles/base.css` | Base rules shared by every page |
 | `public/brand/` | Logo files, copied from TextorHQ/brand. Update them there first |
 
 ## Design checks
 
-The site was designed with the Hallmark, taste and gridlines skills from [odonckers/dev](https://github.com/odonckers/dev/tree/main/.claude/skills). With `npm run preview` running, run these before a design change ships:
+Before a design change ships:
 
 ```sh
-node <skills>/hallmark/scripts/sloplint.mjs src/styles/*.css --genre modern-minimal --url http://localhost:4321/
-npm run build && node <skills>/taste-skill/scripts/copy-lint.mjs dist/index.html --kind service
-node <skills>/gridlines/audit.mjs http://localhost:4321/ .gridlines 1440
-node <skills>/gridlines/audit.mjs http://localhost:4321/ .gridlines 390
+npm run check:contrast   # every text and edge colour pair against WCAG 2.2 AA
 ```
+
+Then run axe (WCAG 2.2 AA rules) on each page in light and dark, at 1440 and 390 px wide, and check that every link or button outside running text is at least 24 px tall. Nothing a reader needs is set below 15 px.
 
 ## Copy
 

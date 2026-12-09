@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, type Post } from "../blog";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  latest?: Post;
+  /** h3 under a section heading, h2 on a page of its own. */
+  level?: 2 | 3;
+}
+const { project, latest, level = 3 } = Astro.props;
+const H = `h${level}` as const;
+const { name, summary, status, repo } = project.data;
+const statusLabel = { planned: "Planned", active: "Active", paused: "Paused", archived: "Archived" }[status];
+---
+
+<article class="project" aria-labelledby={`project-${project.id}`}>
+  <header class="project-head">
+    <H class="project-name" id={`project-${project.id}`}><a href={`/projects/${project.id}/`}>{name}</a></H>
+    <p class="status" data-status={status}>{statusLabel}</p>
+  </header>
+  <p class="project-summary">{summary}</p>
+  <dl class="project-facts">
+    {repo && (
+      <div>
+        <dt>Code</dt>
+        <dd><a href={`https://github.com/${repo}`}>{repo}</a></dd>
+      </div>
+    )}
+    {latest && (
+      <div>
+        <dt>Latest post</dt>
+        <dd><a href={`/blog/${latest.slug}/`}>{latest.data.title}</a><span class="fact-date">{formatDate(latest.data.date)}</span></dd>
+      </div>
+    )}
+  </dl>
+</article>
