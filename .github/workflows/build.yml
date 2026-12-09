@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Picks up changes to any repo's architecture/ model once a night.
+  schedule:
+    - cron: "17 7 * * *"
 
 permissions:
   contents: read
@@ -24,6 +27,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The architecture explorer at /architecture/, built from every Textor
+      # repo's architecture/ folder (see TextorHQ/architecture).
+      - uses: actions/checkout@v6
+        with:
+          repository: TextorHQ/architecture
+          path: .architecture
+      - name: Build the architecture explorer
+        working-directory: .architecture
+        run: |
+          npm ci
+          scripts/workspace.sh
+          npx likec4 validate .likec4/workspace
+          npx likec4 build --use-hash-history --base /architecture/ \
+            --title "Textor architecture" -o ../dist/architecture .likec4/workspace
+          npx likec4 export json -o ../dist/architecture/model.json .likec4/workspace
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
