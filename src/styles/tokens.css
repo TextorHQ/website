@@ -9,13 +9,14 @@
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   color-scheme: light dark;
-  /* Walnut palette, TextorHQ/brand BRAND.md. Light: Paper and Ink. Dark: Night. */
-  --color-paper: light-dark(#F3ECE1, #1E1712); --color-paper-2: light-dark(#E9DFCF, #29201A); --color-paper-3: light-dark(#D9C9B0, #3A2E24);
-  --color-ink: light-dark(#241A13, #EDE3D3); --color-ink-2: light-dark(#5E4C3D, #BCA993); --color-muted: light-dark(#8A6E52, #9C8064);
-  --color-rule: light-dark(#D9C9B0, #3A2E24);
-  --color-accent: light-dark(#5C3D26, #D9B48A); --color-accent-ink: light-dark(#F3ECE1, #1E1712); --color-focus: light-dark(#5C3D26, #D9B48A);
-  --color-hatch: light-dark(#5C3D26, #D9B48A);
-  --font-display: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif; --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  /* The needle, monochrome. TextorHQ/brand brand.json. Light: Paper and Black. Dark: Black, then one grey step lighter per level up. */
+  --color-paper: light-dark(#F5F4F2, #0B0A0A); --color-paper-2: light-dark(#ECEAE7, #161414); --color-paper-3: light-dark(#DEDBD7, #232120);
+  --color-card: light-dark(#FBFAF9, #232120); --color-card-raised: light-dark(#FFFFFF, #312E2C);
+  --color-ink: light-dark(#0B0A0A, #F5F4F2); --color-ink-2: light-dark(#45413F, #A8A3A0); --color-muted: light-dark(#6B6764, #A8A3A0);
+  --color-rule: light-dark(#DEDBD7, #45413F);
+  --color-accent: light-dark(#161414, #F5F4F2); --color-accent-ink: light-dark(#F5F4F2, #0B0A0A); --color-focus: light-dark(#161414, #F5F4F2);
+  --color-stitch: light-dark(#161414, #F5F4F2);
+  --font-display: "Fraunces", ui-serif, Georgia, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
 }

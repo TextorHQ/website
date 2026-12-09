@@ -1,0 +1,34 @@
+---
+// The running stitch: a phrase written in Morse code as short and long stitches.
+// Short stitch = dot, long stitch = dash. Same rule as TextorHQ/brand source/morse.cjs.
+interface Props {
+  text: string;
+  class?: string;
+  unit?: number;
+}
+const { text, class: cls = "stitch", unit = 6 } = Astro.props;
+const code: Record<string, string> = {
+  A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..", M: "--",
+  N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--..",
+  "-": "-....-",
+};
+const h = unit * 1.6;
+const rects: { x: number; w: number }[] = [];
+let x = 0;
+for (const word of text.toUpperCase().split(/\s+/)) {
+  for (const ch of word) {
+    for (const s of code[ch] ?? "") {
+      const w = (s === "." ? 1.6 : 4) * unit;
+      rects.push({ x, w });
+      x += w + unit;
+    }
+    x += 2 * unit;
+  }
+  x += 4 * unit;
+}
+const width = Math.max(...rects.map((r) => r.x + r.w));
+---
+
+<svg class={cls} viewBox={`0 0 ${width} ${h}`} width={width} height={h} style={`aspect-ratio: ${width} / ${h}`} role="img" aria-label={`A stitched line that spells “${text}” in Morse code`} fill="currentColor">
+  {rects.map((r) => <rect x={r.x} y={0} width={r.w} height={h} rx={h / 2} />)}
+</svg>

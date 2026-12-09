@@ -1,6 +1,6 @@
-/* Hallmark · shape: custom, a methods page (claim, how to run it, what is open, the open questions, the name, the ask) · genre: modern-minimal · theme: brand (TextorHQ/brand BRAND.md, Walnut, Field notebook)
- * paper: oklch(94.2% 0.016 77) Paper / Night by scheme · accent: oklch(37.6% 0.05 55) Walnut · display: Inter Variable at Medium, optical sizes · body: Inter Variable · hero: Ledge, the claim set large and low across the measure, lede and actions in one row under it · nav: the lockup and three section links, no button · footer: a single line, the lockup, the two real addresses and the year · signature: the three-way table, its column heads hatched like the T in the mark
- * axes: light/grotesk-sans/warm · posture: light paper, one walnut accent, dark by system setting · contrast: pass · fold: pass · job: join (follow the work, or write to run it) · copy: Owen's own model, open by default, three ways to run it · v2.0.0 */
+/* Hallmark · shape: custom, a methods page (claim, how to run it, what is open, the open questions, the name, the ask) · genre: modern-minimal · theme: brand (TextorHQ/brand brand.json, the needle)
+ * paper: Paper #F5F4F2 / Black #0B0A0A by scheme · accent: none, monochrome; Ink #161414 on Paper, Paper on Black, depth from grey steps in dark · display: Fraunces 600 · body: Hanken Grotesk · hero: Ledge, the claim set large and low, a stitch line under it · nav: the lockup and three section links, no button · footer: a single line, the lockup, the two real addresses and the year · signature: the running stitch, Morse code that spells a real phrase, under the hero and under the needle
+ * axes: light/serif-and-grotesk/warm · posture: light paper, ink only, dark by system setting with one grey step per level · contrast: pass · fold: pass · job: join (follow the work, or write to run it) · copy: Owen's own model, open by default, three ways to run it · v3.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, a type-led page risks reading like any lab; the table names Textor's own three ways to run and the closed-by-exception list says what a rival would not */
 /* Hallmark · dismissed 58 · the research window holds a three-item numbered list and the next section's two lines, counted across the seam */
 /* Hallmark · blog pages: shape Long Document (index, post, project list); their page head is a title block, not a hero, so 44c and 79 do not apply */
@@ -13,15 +13,21 @@
 html, body { overflow-x: clip; }
 
 :root {
-  --display-weight: 500;
+  --display-weight: 600;
   --container: 1280px;
-  --hatch: repeating-linear-gradient(-45deg, var(--color-hatch) 0 1.6px, transparent 1.6px 4px);
+  --tracking-display: -0.01em;
 }
 
-h1, h2, h3 { font-optical-sizing: auto; }
-h1 { max-width: 11ch; line-height: 1.02; letter-spacing: -0.035em; font-size: clamp(3rem, 7.2vw + 0.5rem, 7.25rem); }
-h2 { letter-spacing: -0.03em; }
-h3 { font-weight: 600; letter-spacing: -0.01em; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+h1 { max-width: 12ch; line-height: 1.02; font-size: clamp(3rem, 6.6vw + 0.5rem, 6.75rem); }
+h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+
+/* ---------- the running stitch: Morse code that spells a real phrase ---------- */
+.stitch { display: block; height: auto; color: var(--color-stitch); max-width: 100%; }
+.hero-stitch { width: min(100%, 44rem); margin-top: var(--space-lg); }
 
 .skip { position: absolute; left: var(--space-md); top: var(--space-md); z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); transform: translateY(-200%); }
 .skip:focus-visible { transform: none; }
@@ -29,7 +35,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 /* ---------- nav ---------- */
 .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); }
 .nav-home { display: block; border-radius: var(--radius-card); }
-.nav-home img { height: 48px; width: auto; }
+.nav-home img { height: 36px; width: auto; }
 .nav ul { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .nav a:not(.nav-home) { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); white-space: nowrap; padding-block: var(--space-xs); }
 .nav a:not(.nav-home):hover { color: var(--color-ink); text-decoration: underline; }
@@ -40,7 +46,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
   padding: var(--space-xs) var(--space-lg); border: 1.5px solid var(--color-accent); border-radius: var(--radius-card);
-  background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; text-decoration: none; white-space: nowrap;
+  background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap;
   transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 .button:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
@@ -75,12 +81,12 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .ways { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text-md); }
 .ways th, .ways td { text-align: left; vertical-align: top; padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .ways thead th { position: relative; padding-top: var(--space-xl); font-size: var(--text-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; border-bottom: 1.5px solid var(--color-muted); }
-.ways thead th::before { content: ""; position: absolute; left: 0; right: var(--space-lg); top: 0; height: 12px; background: var(--hatch); border: 1.5px solid var(--color-hatch); }
 .ways thead td { width: 22%; border-bottom: 1.5px solid var(--color-muted); }
 .ways tbody th { font-weight: 400; color: var(--color-ink-2); }
 
 /* ---------- open by default ---------- */
 .open { margin-top: var(--section-gap-l); padding-block: var(--section-gap); background: var(--color-paper-2); }
+.ledger > div { padding: var(--space-xl); background: var(--color-card); border: var(--rule-hair) solid var(--color-rule); }
 .ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 .ledger h3 { padding-bottom: var(--space-md); border-bottom: 1.5px solid var(--color-muted); }
 .ledger ul { margin: 0; padding: 0; list-style: none; }
@@ -90,13 +96,14 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .research { padding-top: var(--section-gap); }
 .questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; counter-reset: q; }
 .questions li { counter-increment: q; display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 1.5px solid var(--color-muted); }
-.questions li::before { content: counter(q); font-size: var(--text-section); font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--color-ink); margin-bottom: var(--space-md); }
+.questions li::before { content: counter(q); font-family: var(--font-display); font-size: var(--text-section); font-weight: 600; color: var(--color-accent); line-height: 1; margin-bottom: var(--space-md); }
 .questions p { color: var(--color-ink-2); }
 
 /* ---------- the name ---------- */
 .name { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; padding-top: var(--section-gap-l); }
 .mark { margin: 0; }
-.mark img { width: 100%; max-width: 420px; height: auto; }
+.mark img { width: 100%; max-width: 360px; height: auto; }
+.mark .stitch { width: 100%; max-width: 360px; margin-top: var(--space-lg); }
 .name-text { display: grid; gap: var(--space-md); }
 .name-text h2 { margin-bottom: var(--space-sm); }
 .name-text p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 46ch; }
@@ -107,7 +114,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 
 /* ---------- footer ---------- */
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-sm); }
-.foot img { height: 40px; width: auto; }
+.foot img { height: 28px; width: auto; }
 .foot ul { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .foot p { margin-left: auto; }
 .foot a { color: var(--color-ink-2); padding-block: var(--space-xs); }
