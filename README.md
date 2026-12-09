@@ -53,3 +53,13 @@ Then run axe (WCAG 2.2 AA rules) on each page in light and dark, at 1440 and 390
 ## Copy
 
 Plain and exact, per the brand voice. Never put an invented number, quote or customer name on the page.
+
+## License
+
+Copyright © 2026 Textor and contributors.
+
+- **Code** (the Astro site, styles and scripts) is under the [Apache License 2.0](LICENSE).
+- **Words** (pages, blog posts and project notes in `src/content/`) are under [CC BY 4.0](LICENSE-CONTENT). Share and adapt them, with credit to Textor.
+- **The Textor name, logo and the marks of its projects** are Textor's trademarks. Neither license covers them.
+
+Contributions come in under the [Developer Certificate of Origin](https://developercertificate.org). Sign off each commit with `git commit -s`. If an AI agent wrote the commit, you sign it off.
