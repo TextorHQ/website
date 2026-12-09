@@ -46,13 +46,20 @@
 .nav a:not(.nav-home):hover { color: var(--color-ink); text-decoration: underline; }
 .nav a[aria-current="page"] { color: var(--color-ink); font-weight: 600; text-decoration: underline; }
 
-/* ---------- the rail ---------- */
-.sec, .end { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
-.rail { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding-top: var(--space-8); }
-.rail-n { font-size: var(--text-label); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-ink-2); line-height: 1; }
+/* ---------- the rail ----------
+ * Each section is a two-row grid. Row 1: the number and the label, on one baseline.
+ * Row 2: the stitch beside the section body. The rule above each section spans the body column only. */
+.sec {
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: baseline;
+  padding-top: var(--space-8);
+  background: linear-gradient(var(--color-rule), var(--color-rule)) no-repeat right top / calc(100% - var(--rail)) var(--rule-hair);
+}
+.rail-n, .kicker { font-size: var(--text-label); line-height: 1.6; }
+.rail-n { grid-column: 1; grid-row: 1; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+.sec > .kicker { grid-column: 2; grid-row: 1; }
+.rail { grid-column: 1; grid-row: 2; align-self: start; padding-top: var(--space-5); }
 .rail-stitch { width: 8px; margin-left: 4px; }
-.sec-body { min-width: 0; padding-block: var(--space-8) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
-.sec-body > .kicker { margin-bottom: var(--space-5); }
+.sec-body { grid-column: 2; grid-row: 2; align-self: start; min-width: 0; padding-block: var(--space-5) var(--section-gap); }
 
 .head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
 .head h2 { font-size: var(--text-section); max-width: 22ch; }
@@ -62,7 +69,7 @@
 .link-more { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
 
 /* ---------- hero ---------- */
-.hero .sec-body { border-top: 0; padding-top: var(--space-9); }
+.sec.hero { background: none; padding-top: var(--space-9); }
 .hero h1 { font-size: var(--text-display); line-height: 1; letter-spacing: -0.02em; max-width: 13ch; }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-6) var(--space-8); margin-top: var(--space-8); }
 
@@ -108,6 +115,7 @@
 /* ---------- blog list on the home page ---------- */
 .note-list { border-top: var(--rule-strong) solid var(--color-ink); }
 .note-list li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.note-list li:last-child { border-bottom: 0; }
 .note-list a { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--space-2) var(--space-6); padding-block: var(--space-6); text-decoration: none; }
 .note-meta { grid-row: span 2; display: grid; align-content: start; gap: var(--space-1); color: var(--color-ink-2); font-size: var(--text-sm); }
 .note-meta span { font-weight: 600; color: var(--color-ink); }
@@ -116,12 +124,13 @@
 .note-list a:hover .note-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 
 /* ---------- the end: the name, the needle, the ask ---------- */
-.rail-end { padding-top: var(--space-8); }
-.rail-end img { width: 28px; height: auto; margin-left: -10px; }
-.end-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); align-items: start; padding-block: var(--space-8) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
+.rail-needle { display: flex; align-self: center; }
+.end > .kicker { align-self: center; }
+.rail-needle img { width: 28px; height: auto; margin-left: -10px; }
+.end-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); align-items: start; }
 .end-name { display: grid; gap: var(--space-4); }
-.end-name h2 { font-size: var(--text-section); max-width: 14ch; margin-top: var(--space-2); }
-.end-name p:not(.kicker) { font-size: var(--text-lg); color: var(--color-ink-2); max-width: 44ch; }
+.end-name h2 { font-size: var(--text-section); max-width: 14ch; }
+.end-name p { font-size: var(--text-lg); color: var(--color-ink-2); max-width: 44ch; }
 .end-panel { display: grid; gap: var(--space-5); padding: var(--space-7); background: var(--color-panel); color: var(--color-panel-ink); border-radius: var(--radius); }
 .end-panel h3 { font-size: var(--text-title); max-width: 20ch; }
 .end-panel :focus-visible { outline-color: var(--color-panel-ink); }
@@ -194,11 +203,10 @@
   .prose { font-size: var(--text-md); }
 }
 @media (max-width: 40rem) {
-  .rail { padding-top: var(--space-7); }
+  .sec { padding-top: var(--space-7); }
+  .sec.hero { padding-top: var(--space-8); }
   .rail-stitch { width: 6px; margin-left: 2px; }
-  .rail-end img { width: 22px; margin-left: -8px; }
-  .sec-body, .end-body { padding-top: var(--space-7); }
-  .hero .sec-body { padding-top: var(--space-8); }
+  .rail-needle img { width: 22px; margin-left: -8px; }
   .actions .button { flex: 1 1 100%; }
   .nav ul { gap: 0; }
   .nav a:not(.nav-home) { padding-inline: var(--space-2); }
