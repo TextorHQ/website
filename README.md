@@ -31,7 +31,7 @@ To post, add `src/content/blog/YYYY-MM-DD-slug.md` and open a pull request. [doc
 | `src/pages/projects/` | The projects list and one page per project |
 | `src/components/Section.astro` | A home page section with its margin rail and stitch word |
 | `src/content/blog/` | Blog posts, one Markdown file each. [docs/blog.md](docs/blog.md) has the fields |
-| `src/content/projects/` | Projects that post to the blog |
+| `src/content/projects/` | Every Textor project, one YAML file each. [docs/blog.md](docs/blog.md#projects) has the fields |
 | `src/content.config.ts` | The blog's front matter schema. The build fails on any bad field |
 | `src/layouts/Base.astro` | The head, nav and footer every page shares |
 | `src/styles/site.css` | The site's own layout. Colours, type, space, fonts and shared parts come from [Loom](https://loom.textorhq.com) |

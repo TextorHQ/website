@@ -46,14 +46,19 @@ Any other key fails the build, so a typo can't slip through.
 
 ## Projects
 
-A project that posts updates has a file in `src/content/projects/`, named by its id:
+Every Textor project has a file in `src/content/projects/`, named by its id. The home page and `/projects/` list them all:
 
 ```yaml
-name: Mordant                                         # up to 40 characters
-summary: Textor’s first project, a memory system for agents.  # up to 160 characters
-status: planned                                       # planned, active, paused or archived
-repo: TextorHQ/mordant                                # optional, owner/name
+name: Loom                                            # up to 40 characters
+summary: The design system Textor and its projects share.  # up to 160 characters
+status: active                                        # planned, active, paused or archived
+kind: library                                         # service, library or map
+license: Apache-2.0                                   # up to 40 characters
+repo: TextorHQ/loom                                   # optional, owner/name
+site: https://loom.textorhq.com/                      # optional, https only
 ```
+
+A `service` page also says it runs three ways: on your machines, inside your company, or hosted by Textor. A `library` is built into other code, and a `map` is read.
 
 Each project gets a page at `/projects/<id>/` that lists its posts. The old `/blog/projects/<id>/` address redirects there.
 

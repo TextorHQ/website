@@ -43,9 +43,6 @@
 .project-summary { font-size: var(--text-lg); line-height: 1.5; max-width: 36ch; }
 .project-facts { padding-top: var(--space-5); border-top: var(--stroke-hair) solid var(--line); }
 .project-facts > div { grid-template-columns: 7.5rem minmax(0, 1fr); }
-.project-next { display: grid; align-content: end; gap: var(--space-3); min-height: 22rem; padding: var(--space-7); border: var(--stroke-strong) dashed var(--line-strong); border-radius: var(--corner); color: var(--muted); }
-.project-next-label { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); color: var(--ink); }
-.project-next p:not(.project-next-label) { max-width: 30ch; }
 
 /* ---------- how we work ---------- */
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
@@ -127,7 +124,6 @@
   .posts .posts-meta { grid-column: 1; grid-row: 3; display: flex; gap: var(--space-3); }
   .project { min-height: 0; }
   .project-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .project-next { padding: var(--space-6); min-height: 0; }
 }
 @media (max-width: 40rem) {
   .rail-section.hero { padding-top: var(--space-8); }

@@ -1,4 +1,6 @@
 name: Mordant
 summary: A memory service for agents. Each person can see every memory an agent holds about them, and where it came from.
 status: active
+kind: service
+license: AGPL-3.0, apps Apache-2.0
 repo: TextorHQ/mordant

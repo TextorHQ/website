@@ -1,0 +1,6 @@
+name: Treadle
+summary: Accounts, people, roles and sign-in for every Textor project, built on open standards. Mordant will be its first user.
+status: planned
+kind: service
+license: AGPL-3.0
+repo: TextorHQ/treadle

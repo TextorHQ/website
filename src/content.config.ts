@@ -2,7 +2,7 @@ import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Projects that post to the blog. One YAML file each in src/content/projects/; the file name is the id.
+// Textor's projects. One YAML file each in src/content/projects/; the file name is the id. See docs/blog.md.
 const projects = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/projects" }),
   schema: z
@@ -10,10 +10,14 @@ const projects = defineCollection({
       name: z.string().min(1).max(40),
       summary: z.string().min(1).max(160),
       status: z.enum(["planned", "active", "paused", "archived"]),
+      // A service runs three ways (yours, your company's, ours). A library is built into other code. A map is read.
+      kind: z.enum(["service", "library", "map"]),
+      license: z.string().min(1).max(40),
       repo: z
         .string()
         .regex(/^[\w.-]+\/[\w.-]+$/, "owner/name, such as TextorHQ/mordant")
         .optional(),
+      site: z.string().url().startsWith("https://").optional(),
     })
     .strict(),
 });
