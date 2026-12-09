@@ -25,7 +25,7 @@ This post walks through the parts, then the links between them, then the standar
 
 The harness is the program an agent runs in. It gives the agent senses and reach. Messages come in, tool calls go out, a clock ticks. It is also where a person's approval lives: anything that cannot be undone waits for you, whichever model is doing the thinking.
 
-The harness holds no memory. So you can replace the harness and lose nothing. Ours is [Millhand](https://github.com/TextorHQ/millhand), where an agent is called a hand.
+The harness holds no memory. So you can replace the harness and lose nothing. Ours is [Millhand](https://github.com/TextorHQ/millhand).
 
 ### The model is the thinking
 
