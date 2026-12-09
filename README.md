@@ -34,18 +34,14 @@ To post, add `src/content/blog/YYYY-MM-DD-slug.md` and open a pull request. [doc
 | `src/content/projects/` | Projects that post to the blog |
 | `src/content.config.ts` | The blog's front matter schema. The build fails on any bad field |
 | `src/layouts/Base.astro` | The head, nav and footer every page shares |
-| `src/styles/site.css` | The page styles |
-| `src/styles/tokens.css` | Colours, faces, spacing and type sizes |
-| `src/styles/base.css` | Base rules shared by every page |
+| `src/styles/site.css` | The site's own layout. Colours, type, space, fonts and shared parts come from [Loom](https://loom.textorhq.com) |
 | `public/brand/` | Logo files, copied from TextorHQ/brand. Update them there first |
 
 ## Design checks
 
 Before a design change ships:
 
-```sh
-npm run check:contrast   # every text and edge colour pair against WCAG 2.2 AA
-```
+Colours, contrast floors and shared components come from [`@textorhq/loom`](https://github.com/TextorHQ/loom), pinned to a commit in `package.json`. Its tests check every colour pair against WCAG 2.2 AA. Use a Loom role or component before adding a style here; see [Loom's rules](https://loom.textorhq.com/rules/).
 
 Alignment lines, checked with the gridlines skill from [odonckers/dev](https://github.com/odonckers/dev/tree/main/.claude/skills/gridlines) at 1440 and 390 px (captures go in `.gridlines/`, which git ignores):
 

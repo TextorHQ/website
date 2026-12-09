@@ -10,11 +10,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "check:contrast": "node scripts/contrast.mjs"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
+    "@textorhq/loom": "git+https://github.com/TextorHQ/loom.git#72969123f7f043777fbbb6e6f653dc9903f55961",
     "astro": "7.4.14"
   }
 }

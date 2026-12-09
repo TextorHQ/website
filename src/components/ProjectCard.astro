@@ -14,13 +14,13 @@ const { name, summary, status, repo } = project.data;
 const statusLabel = { planned: "Planned", active: "Active", paused: "Paused", archived: "Archived" }[status];
 ---
 
-<article class="project" aria-labelledby={`project-${project.id}`}>
+<article class="panel project" aria-labelledby={`project-${project.id}`}>
   <header class="project-head">
     <H class="project-name" id={`project-${project.id}`}><a href={`/projects/${project.id}/`}>{name}</a></H>
-    <p class="status" data-status={status}>{statusLabel}</p>
+    <p class="tag" data-state={status}>{statusLabel}</p>
   </header>
   <p class="project-summary">{summary}</p>
-  <dl class="project-facts">
+  <dl class="facts project-facts">
     {repo && (
       <div>
         <dt>Code</dt>

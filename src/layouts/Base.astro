@@ -45,8 +45,8 @@ const links = [
   <body>
     <a class="skip" href="#main">Skip to the page</a>
 
-    <header class="nav container">
-      <a class="nav-home" href="/" aria-label="Textor, home">
+    <header class="nav-bar container">
+      <a class="nav-bar-home" href="/" aria-label="Textor, home">
         <picture>
           <source srcset="/brand/textor-reversed.svg" media="(prefers-color-scheme: dark)" />
           <img src="/brand/textor-primary.svg" alt="" width="223" height="36" />
@@ -65,8 +65,8 @@ const links = [
 
     <slot />
 
-    <footer class="foot container">
-      <div class="foot-brand">
+    <footer class="footer container">
+      <div class="footer-brand">
         <picture>
           <source srcset="/brand/textor-reversed.svg" media="(prefers-color-scheme: dark)" />
           <img src="/brand/textor-primary.svg" alt="Textor" width="174" height="28" />
@@ -82,7 +82,7 @@ const links = [
           <li><a href={`mailto:${email}`}>{email}</a></li>
         </ul>
       </nav>
-      <p class="foot-legal">&copy; {new Date().getFullYear()} Textor. This site is <a href="https://github.com/TextorHQ/website">open source</a>.</p>
+      <p class="footer-legal">&copy; {new Date().getFullYear()} Textor. This site is <a href="https://github.com/TextorHQ/website">open source</a>.</p>
     </footer>
   </body>
 </html>
