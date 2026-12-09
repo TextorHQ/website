@@ -55,7 +55,7 @@ status: planned                                       # planned, active, paused 
 repo: TextorHQ/mordant                                # optional, owner/name
 ```
 
-Each project gets a page at `/blog/projects/<id>/` that lists its posts.
+Each project gets a page at `/projects/<id>/` that lists its posts. The old `/blog/projects/<id>/` address redirects there.
 
 ## Writing
 

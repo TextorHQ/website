@@ -20,9 +20,10 @@ const sourceLabel = source
 ---
 
 <Base title={`${post.data.title}: Textor`} description={post.data.description} type="article">
-  <main id="main" class="container">
+  <main id="main" class="container page-plain">
     <article class="post">
       <header class="page-head">
+        <p class="kicker"><a href="/blog/">Blog</a></p>
         <h1>{post.data.title}</h1>
         <p class="byline">By {post.data.author}</p>
         <PostMeta post={post} />

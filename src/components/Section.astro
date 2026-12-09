@@ -1,0 +1,26 @@
+---
+// A page section with the margin rail. The rail holds the section number and one word of the
+// running stitch; read top to bottom, the words spell the phrase in Base.astro's `thread`.
+import Stitch from "./Stitch.astro";
+
+interface Props {
+  id?: string;
+  n: number;
+  word: string;
+  label: string;
+  class?: string;
+}
+const { id, n, word, label, class: cls } = Astro.props;
+const headId = id ? `${id}-head` : undefined;
+---
+
+<section id={id} class:list={["sec", cls]} aria-labelledby={headId}>
+  <div class="rail" aria-hidden="true">
+    <span class="rail-n">{String(n).padStart(2, "0")}</span>
+    <Stitch text={word} vertical unit={5} class="rail-stitch" hidden />
+  </div>
+  <div class="sec-body">
+    <p class="kicker">{label}</p>
+    <slot />
+  </div>
+</section>

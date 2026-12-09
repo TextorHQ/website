@@ -1,4 +1,4 @@
 name: Mordant
-summary: Textor’s first project, a memory system for agents.
+summary: A memory service for agents. Each person can see every memory an agent holds about them, and where it came from.
 status: active
 repo: TextorHQ/mordant

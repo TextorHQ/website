@@ -1,193 +1,146 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import Stitch from "../components/Stitch.astro";
-import { email, github } from "../site";
+import Section from "../components/Section.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { posts, formatDate, kinds } from "../blog";
+import { email, github, values, thread } from "../site";
 
-// The three ways to run anything Textor makes. Columns of the table, in reading order.
+const all = await posts();
+const order = { active: 0, planned: 1, paused: 2, archived: 3 } as const;
+const projects = (await getCollection("projects")).sort((a, b) => order[a.data.status] - order[b.data.status] || a.data.name.localeCompare(b.data.name));
+const latest = all.slice(0, 3);
+
+// The rail words, top to bottom. They must spell `thread`, so the stitch says what the page says.
+const words = thread.split(" ");
+
 const ways = [
-  {
-    id: "self",
-    name: "On your machines",
-    short: "Self-host",
-    rows: {
-      runs: "Your laptop or servers",
-      who: "You",
-      data: "Never leaves you",
-      cost: "Free, open source",
-    },
-  },
-  {
-    id: "company",
-    name: "Inside your company",
-    short: "In-house",
-    rows: {
-      runs: "Your cloud or data centre",
-      who: "Your team, with our help",
-      data: "Stays in your network",
-      cost: "A yearly enterprise licence",
-    },
-  },
-  {
-    id: "hosted",
-    name: "Hosted by Textor",
-    short: "Hosted",
-    rows: {
-      runs: "Our servers",
-      who: "Us",
-      data: "Yours to export",
-      cost: "A monthly subscription",
-    },
-  },
-] as const;
+  { name: "On your machines", detail: "Free and open source. Your data never leaves you." },
+  { name: "Inside your company", detail: "Your cloud or data centre, with a yearly licence and our help." },
+  { name: "Hosted by Textor", detail: "We run it for a monthly fee. Your data stays yours to export." },
+];
 
-const rows = [
-  { key: "runs", label: "Where it runs" },
-  { key: "who", label: "Who runs it" },
-  { key: "data", label: "Your data" },
-  { key: "cost", label: "What you pay" },
-] as const;
+const questions = [
+  { q: "What is worth keeping?", a: "An agent sees far more than it should store. The question is what a long session should leave behind." },
+  { q: "When should it let go?", a: "Facts go stale and people change their minds. Memory has to fade, and show what replaced it." },
+  { q: "How does it find the right note?", a: "Recall has to stay fast and exact as the store grows." },
+];
 ---
 
 <Base>
-  <main id="main">
-    <section class="hero container" aria-labelledby="hero-head">
-      <div>
-        <h1 id="hero-head">Memory for agents, built in the open.</h1>
-        <Stitch text="built in the open" class="stitch hero-stitch" />
-      </div>
+  <main id="main" class="page container">
+    <Section n={1} word={words[0]} label="The lab" class="hero">
+      <h1>A lab for what agents remember.</h1>
       <div class="hero-foot">
-        <p class="lead">Open research you can run yourself, inside your company, or on ours.</p>
+        <p class="lead">Textor builds memory for AI agents as a set of open projects. Each has its own name, its own code and its own posts, and you can run any of them yourself.</p>
         <div class="actions">
-          <a class="button" href="#run">Ways to run it</a>
-          <a class="button button-quiet" href={`mailto:${email}`}>Write to us</a>
+          <a class="button" href="#projects">See the projects</a>
+          <a class="button button-quiet" href="/blog/">Read the blog</a>
         </div>
       </div>
-    </section>
+    </Section>
 
-    <section id="run" class="run container" aria-labelledby="run-head">
+    <Section id="projects" n={2} word={words[1]} label="Projects">
       <div class="head">
-        <h2 id="run-head">One codebase, three places to run it</h2>
-        <p>Same software. The paid columns fund the open one.</p>
+        <h2 id="projects-head">The work, one project at a time</h2>
+        <p>Textor is the lab. The projects are what you use. Each one starts here, in public, before it is finished.</p>
       </div>
-
-      <div class="picker" role="group" aria-label="Show one way to run it" hidden>
-        {ways.map((w, i) => (
-          <button type="button" data-way={w.id} aria-pressed={i === 0 ? "true" : "false"}>{w.short}</button>
+      <ul class="projects">
+        {projects.map((p) => (
+          <li><ProjectCard project={p} latest={all.find((x) => x.data.project?.id === p.id)} /></li>
         ))}
-      </div>
+        <li class="project-next">
+          <p class="project-next-label">Next</p>
+          <p>The next project starts on this page, with its first post, when there is something to run.</p>
+        </li>
+      </ul>
+    </Section>
 
-      <div class="table-wrap" data-show="self">
-        <table class="ways">
-          <caption class="visually-hidden">Three ways to run Textor software, compared</caption>
-          <thead>
-            <tr>
-              <td></td>
-              {ways.map((w) => (
-                <th scope="col" data-way={w.id}>{w.name}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr>
-                <th scope="row">{r.label}</th>
-                {ways.map((w) => (
-                  <td data-way={w.id}>{w.rows[r.key]}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-    </section>
-
-    <section id="open" class="open" aria-labelledby="open-head">
-      <div class="container">
-        <div class="head">
-          <h2 id="open-head">Open by default, closed by exception</h2>
-          <p>Some parts stay closed. When they do, we say which parts and why.</p>
-        </div>
-        <div class="ledger">
-          <div>
-            <h3>What we publish</h3>
-            <ul>
-              <li>The code, open source</li>
-              <li>Our tests, so you can rerun them</li>
-              <li>Results, failures included</li>
-              <li>What we build next</li>
-            </ul>
-          </div>
-          <div>
-            <h3>What can stay closed</h3>
-            <ul>
-              <li>Parts we can’t share yet</li>
-              <li>Our hosting tooling</li>
-              <li>What customers ask us to keep private</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="research container" aria-labelledby="research-head">
+    <Section id="how" n={3} word={words[2]} label="How we work">
       <div class="head">
-        <h2 id="research-head">The questions we are working on</h2>
-        <p>A model can reason, but it forgets.</p>
+        <h2 id="how-head">Three rules every project keeps</h2>
+        <p>They come from <a href={values}>our seven values</a>, which any project, or agent, can adopt.</p>
       </div>
-      <ol class="questions">
+      <ol class="rules">
         <li>
-          <h3>What is worth keeping?</h3>
-          <p>What an agent should store from a long session.</p>
+          <h3>Open by default</h3>
+          <p>Code, tests and results are public, failures too. When a part stays closed, we say which part and why.</p>
         </li>
         <li>
-          <h3>When should it forget?</h3>
-          <p>Old facts go stale, so memory has to let go.</p>
+          <h3>Run it anywhere</h3>
+          <p>Every project runs three ways. The two paid ways fund the open work.</p>
+          <dl class="ways">
+            {ways.map((w) => (
+              <div>
+                <dt>{w.name}</dt>
+                <dd>{w.detail}</dd>
+              </div>
+            ))}
+          </dl>
         </li>
         <li>
-          <h3>How does it find the right note?</h3>
-          <p>Search that stays fast as the store grows huge.</p>
+          <h3>Memory belongs to its person</h3>
+          <p>A memory is about someone. They can see it, trace where it came from, and correct it.</p>
         </li>
       </ol>
-      <p class="note">Our first project, a memory system for agents, lands here when it runs.</p>
-    </section>
+    </Section>
 
-    <section class="name container" aria-labelledby="name-head">
-      <figure class="mark">
-        <picture>
-          <source srcset="/brand/textor-symbol-paper.svg" media="(prefers-color-scheme: dark)" />
-          <img src="/brand/textor-symbol.svg" alt="The Textor mark: a needle passing through a strip of cloth" width="360" height="360" />
-        </picture>
-        <Stitch text="agents need memory" />
-      </figure>
-      <div class="name-text">
-        <h2 id="name-head">Textor is Latin for weaver</h2>
-        <p>Our mark is a needle passing through cloth. It carries the thread from one side to the other, and the cloth holds.</p>
-        <p>Memory does that for an agent. The stitched lines on this site spell words in Morse code. The one under the needle says “agents need memory”.</p>
+    <Section id="research" n={4} word={words[3]} label="Research">
+      <div class="head">
+        <h2 id="research-head">What we are trying to find out</h2>
+        <p>A model can reason, but it forgets. These are the questions behind every project.</p>
       </div>
-    </section>
+      <ol class="questions">
+        {questions.map((x) => (
+          <li>
+            <h3>{x.q}</h3>
+            <p>{x.a}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
 
-    <section id="contact" class="contact container" aria-labelledby="contact-head">
-      <h2 id="contact-head">Run it inside your company, or let us host it.</h2>
-      <div class="actions">
-        <a class="button" href={`mailto:${email}`}>Email {email}</a>
-        <a class="button button-quiet" href={github}>Follow Textor on GitHub</a>
+    <Section id="blog" n={5} word={words[4]} label="Blog">
+      <div class="head head-row">
+        <h2 id="blog-head">Latest from the blog</h2>
+        <a class="link-more" href="/blog/">All posts</a>
+      </div>
+      <ol class="note-list">
+        {latest.map((p) => (
+          <li>
+            <a href={`/blog/${p.slug}/`}>
+              <span class="note-meta">
+                <span>{kinds[p.data.kind]}</span>
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>
+              </span>
+              <span class="note-title">{p.data.title}</span>
+              <span class="note-desc">{p.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </Section>
+
+    <section id="contact" class="end" aria-labelledby="contact-head">
+      <div class="rail rail-end" aria-hidden="true">
+        <img src="/brand/textor-symbol.svg" alt="" width="40" height="40" class="only-light" />
+        <img src="/brand/textor-symbol-paper.svg" alt="" width="40" height="40" class="only-dark" />
+      </div>
+      <div class="end-body">
+        <div class="end-name">
+          <p class="kicker">The name</p>
+          <h2 id="contact-head">Textor is Latin for weaver.</h2>
+          <p>Our mark is a needle passing through cloth. It carries the thread from one side to the other, and the cloth holds. Memory does that for an agent.</p>
+          <p>The stitches on this page spell “{thread}” in Morse code: a short stitch for a dot, a long one for a dash.</p>
+        </div>
+        <div class="end-panel">
+          <h3>Run a project inside your company, or have us host it.</h3>
+          <div class="actions">
+            <a class="button button-panel" href={`mailto:${email}`}>Email {email}</a>
+            <a class="button button-panel-quiet" href={github}>Textor on GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <script>
-    // On narrow screens the table shows one column at a time; these buttons pick which.
-    const wrap = document.querySelector<HTMLElement>(".table-wrap");
-    const picker = document.querySelector<HTMLElement>(".picker");
-    if (wrap && picker) {
-      picker.hidden = false;
-      const buttons = [...picker.querySelectorAll<HTMLButtonElement>("button")];
-      for (const b of buttons) {
-        b.addEventListener("click", () => {
-          wrap.dataset.show = b.dataset.way;
-          for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
-        });
-      }
-    }
-  </script>
 </Base>

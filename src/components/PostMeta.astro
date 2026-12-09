@@ -19,7 +19,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   {project && (
     <div>
       <dt>Project</dt>
-      <dd><a href={`/blog/projects/${project.id}/`}>{project.data.name}</a></dd>
+      <dd><a href={`/projects/${project.id}/`}>{project.data.name}</a></dd>
     </div>
   )}
   <div>

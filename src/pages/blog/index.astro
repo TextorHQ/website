@@ -7,13 +7,13 @@ import { values } from "../../site";
 const list = await posts();
 ---
 
-<Base title="Blog: Textor" description="Notes from Textor on building in the open: what we decided, what we tried and what we found.">
-  <main id="main" class="blog container">
+<Base title="Blog: Textor" description="Posts from Textor and its projects: what we decided, what we tried and what we found.">
+  <main id="main" class="container page-plain">
     <header class="page-head">
       <h1>Blog</h1>
-      <p class="lead">What we decided, what we tried and what we found. Each post follows <a href={values}>our values</a>.</p>
+      <p class="lead">What we decided, what we tried and what we found, from Textor and each of its projects. Written by <a href={values}>our values</a>: plain, and with the evidence.</p>
     </header>
     <PostList list={list} />
-    <p class="note"><a href="/blog/rss.xml">Follow the blog by RSS</a></p>
+    <p class="rss"><a href="/blog/rss.xml">Follow the blog by RSS</a></p>
   </main>
 </Base>

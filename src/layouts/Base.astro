@@ -1,6 +1,6 @@
 ---
 import "../styles/site.css";
-import { description as siteDescription, email, github } from "../site";
+import { description as siteDescription, email, github, values } from "../site";
 
 interface Props {
   title?: string;
@@ -9,15 +9,15 @@ interface Props {
 }
 
 const {
-  title = "Textor: memory for agents, built in the open",
+  title = "Textor: a lab for what agents remember",
   description = siteDescription,
   type = "website",
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const path = Astro.url.pathname;
 const links = [
-  { href: "/#run", label: "Run it" },
-  { href: "/#open", label: "What is open" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/#how", label: "How we work" },
   { href: "/#research", label: "Research" },
   { href: "/blog/", label: "Blog" },
 ];
@@ -56,7 +56,7 @@ const links = [
         <ul>
           {links.map((l) => (
             <li class={l.href.startsWith("/#") ? "nav-section" : undefined}>
-              <a href={l.href} aria-current={path.startsWith(l.href) && l.href !== "/" ? "page" : undefined}>{l.label}</a>
+              <a href={l.href} aria-current={!l.href.startsWith("/#") && path.startsWith(l.href) ? "page" : undefined}>{l.label}</a>
             </li>
           ))}
         </ul>
@@ -66,16 +66,23 @@ const links = [
     <slot />
 
     <footer class="foot container">
-      <picture>
-        <source srcset="/brand/textor-reversed.svg" media="(prefers-color-scheme: dark)" />
-        <img src="/brand/textor-primary.svg" alt="Textor" width="174" height="28" />
-      </picture>
-      <ul>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href={`mailto:${email}`}>{email}</a></li>
-        <li><a href={github}>GitHub</a></li>
-      </ul>
-      <p>&copy; {new Date().getFullYear()} Textor</p>
+      <div class="foot-brand">
+        <picture>
+          <source srcset="/brand/textor-reversed.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/brand/textor-primary.svg" alt="Textor" width="174" height="28" />
+        </picture>
+        <p>A lab for what agents remember.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href={values}>Values</a></li>
+          <li><a href={github}>GitHub</a></li>
+          <li><a href={`mailto:${email}`}>{email}</a></li>
+        </ul>
+      </nav>
+      <p class="foot-legal">&copy; {new Date().getFullYear()} Textor. This site is <a href="https://github.com/TextorHQ/website">open source</a>.</p>
     </footer>
   </body>
 </html>
