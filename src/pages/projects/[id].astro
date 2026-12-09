@@ -16,7 +16,7 @@ const { project, list } = Astro.props as {
   project: CollectionEntry<"projects">;
   list: Awaited<ReturnType<typeof posts>>;
 };
-const { name, summary, status, repo } = project.data;
+const { name, summary, status, repo, site, license, kind } = project.data;
 const statusLabel = { planned: "Planned", active: "Active", paused: "Paused", archived: "Archived" }[status];
 ---
 
@@ -28,8 +28,10 @@ const statusLabel = { planned: "Planned", active: "Active", paused: "Paused", ar
       <p class="lead">{summary}</p>
       <dl class="meta">
         <div><dt>Status</dt><dd>{statusLabel}</dd></div>
+        {site && <div><dt>Site</dt><dd><a href={site}>{site.replace(/^https:\/\//, "").replace(/\/$/, "")}</a></dd></div>}
         {repo && <div><dt>Code</dt><dd><a href={`https://github.com/${repo}`}>{repo}</a></dd></div>}
-        <div><dt>Runs</dt><dd>On your machines, inside your company, or hosted by Textor</dd></div>
+        <div><dt>License</dt><dd>{license}</dd></div>
+        {kind === "service" && <div><dt>Runs</dt><dd>On your machines, inside your company, or hosted by Textor</dd></div>}
       </dl>
     </header>
     <h2 class="list-head">Posts about {name}</h2>

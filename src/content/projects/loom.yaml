@@ -1,0 +1,7 @@
+name: Loom
+summary: The design system Textor and its projects share. One set of colours, type, parts and rules for people and agents to build from.
+status: active
+kind: library
+license: Apache-2.0
+repo: TextorHQ/loom
+site: https://loom.textorhq.com/

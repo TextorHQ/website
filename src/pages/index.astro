@@ -8,7 +8,8 @@ import { email, github, values, thread } from "../site";
 
 const all = await posts();
 const order = { active: 0, planned: 1, paused: 2, archived: 3 } as const;
-const projects = (await getCollection("projects")).sort((a, b) => order[a.data.status] - order[b.data.status] || a.data.name.localeCompare(b.data.name));
+const kindOrder = { service: 0, library: 1, map: 2 } as const;
+const projects = (await getCollection("projects")).sort((a, b) => order[a.data.status] - order[b.data.status] || kindOrder[a.data.kind] - kindOrder[b.data.kind] || a.data.name.localeCompare(b.data.name));
 const latest = all.slice(0, 3);
 
 // The rail words, top to bottom. They must spell `thread`, so the stitch says what the page says.
@@ -32,7 +33,7 @@ const questions = [
     <Section n={1} word={words[0]} label="The lab" class="hero">
       <h1>A lab for what agents remember.</h1>
       <div class="hero-foot">
-        <p class="lead">Textor builds memory for AI agents as a set of open projects. Each has its own name, its own code and its own posts, and you can run any of them yourself.</p>
+        <p class="lead">Textor builds memory for AI agents, and the parts that memory needs around it: sign-in, a design system, a map of how it all fits. Each project has its own name, code and posts, and all of it is open source.</p>
         <div class="actions">
           <a class="button" href="#projects">See the projects</a>
           <a class="button button-quiet" href="/blog/">Read the blog</a>
@@ -49,26 +50,22 @@ const questions = [
         {projects.map((p) => (
           <li><ProjectCard project={p} latest={all.find((x) => x.data.project?.id === p.id)} /></li>
         ))}
-        <li class="project-next">
-          <p class="project-next-label">Next</p>
-          <p>The next project starts on this page, with its first post, when there is something to run.</p>
-        </li>
       </ul>
     </Section>
 
     <Section id="how" n={3} word={words[2]} label="How we work">
       <div class="head">
         <h2 id="how-head">Three rules every project keeps</h2>
-        <p>They come from <a href={values}>our seven values</a>, which any project, or agent, can adopt.</p>
+        <p>They come from <a href={values}>our seven values</a>, which any project, or agent, can adopt. <a href="/pledge/">The Textor pledge</a> puts our promises in writing.</p>
       </div>
       <ol class="rules">
         <li>
           <h3>Open by default</h3>
-          <p>Code, tests and results are public, failures too. When a part stays closed, we say which part and why.</p>
+          <p>Every project is open source. Code, tests and results are public, failures too. Services use AGPL-3.0; libraries and apps use Apache 2.0, so you can build them into your own work.</p>
         </li>
         <li>
           <h3>Run it anywhere</h3>
-          <p>Every project runs three ways. The two paid ways fund the open work.</p>
+          <p>Every service runs three ways. The two paid ways fund the open work. They pay for the running and the help, <a href="/pledge/#no-feature-gates">never for a feature</a>.</p>
           <dl class="ways">
             {ways.map((w) => (
               <div>

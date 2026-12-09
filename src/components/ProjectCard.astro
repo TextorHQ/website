@@ -10,7 +10,7 @@ interface Props {
 }
 const { project, latest, level = 3 } = Astro.props;
 const H = `h${level}` as const;
-const { name, summary, status, repo } = project.data;
+const { name, summary, status, repo, site, license } = project.data;
 const statusLabel = { planned: "Planned", active: "Active", paused: "Paused", archived: "Archived" }[status];
 ---
 
@@ -21,12 +21,22 @@ const statusLabel = { planned: "Planned", active: "Active", paused: "Paused", ar
   </header>
   <p class="project-summary">{summary}</p>
   <dl class="facts project-facts">
+    {site && (
+      <div>
+        <dt>Site</dt>
+        <dd><a href={site}>{site.replace(/^https:\/\//, "").replace(/\/$/, "")}</a></dd>
+      </div>
+    )}
     {repo && (
       <div>
         <dt>Code</dt>
         <dd><a href={`https://github.com/${repo}`}>{repo}</a></dd>
       </div>
     )}
+    <div>
+      <dt>License</dt>
+      <dd>{license}</dd>
+    </div>
     {latest && (
       <div>
         <dt>Latest post</dt>

@@ -1,0 +1,7 @@
+name: Architecture
+summary: A live map of how the projects fit together, and which open source tools can stand in at each seam.
+status: active
+kind: map
+license: Apache-2.0
+repo: TextorHQ/architecture
+site: https://textorhq.com/architecture/
