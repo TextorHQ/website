@@ -7,7 +7,6 @@ tags: [memory, standards, agents]
 source:
   repo: TextorHQ/mordant
   pull: 72
-draft: true
 ---
 
 Most agents keep their memory inside the harness that runs them. Move to another harness, or change the model, and the agent forgets who it was. What it knew about you stays behind in a file you cannot read.
