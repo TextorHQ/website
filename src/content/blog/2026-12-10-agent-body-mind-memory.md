@@ -6,6 +6,7 @@ kind: decision
 tags: [memory, standards, agents]
 source:
   repo: TextorHQ/mordant
+  pull: 72
 draft: true
 ---
 
@@ -79,7 +80,7 @@ So in our design the model never decides to remember. Before the model sees anyt
 We call the standard Priming. In the study of memory, priming is what happens when a cue brings something to mind before you have chosen to think of it. It is three steps.
 
 1. **Ask.** The harness sends memory what just arrived and how many tokens it has room for. Memory answers in three layers: what always stands, what this event calls up, and what happened lately.
-2. **Think.** The harness puts memory first in the prompt and the event last. The model names the memories its answer rests on.
+2. **Think.** The harness puts memory first in the prompt and the event last. The model is asked to name the memories its answer rests on.
 3. **Record.** After the turn, the harness writes what happened back to memory, with the memories it used.
 
 Each side keeps a few promises. These are the ones that matter most.
@@ -94,7 +95,7 @@ Priming travels as two MCP tools or as plain HTTP, so a harness that already spe
 
 ### Why we propose it as a standard
 
-We could have kept this as Mordant's own way of doing things. We would sooner it were everyone's. The full spec is in [Mordant's docs](https://docs.mordant.app), with the reasons behind each rule, and it is free to use and to change. Once it has run in more than one harness and on more than one memory server, we will offer it to the groups that keep the standards beside it.
+We could have kept this as Mordant's own way of doing things. We would sooner it were everyone's. The full spec is in [Mordant's docs](https://docs.mordant.app/priming/), with the reasons behind each rule, and it is free to use and to change. Once it has run in more than one harness and on more than one memory server, we will offer it to the groups that keep the standards beside it.
 
 ## What you get
 
